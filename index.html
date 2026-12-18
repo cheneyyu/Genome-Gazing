@@ -1,206 +1,48 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genome Gazing</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:1190px;padding:0 5% 60px;color:#182f2e;background:#fafbf8;font:15px/1.6 system-ui,sans-serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input{background:none;font:inherit;border:1px solid #ccd8d3;border-radius:6px;padding:7px 13px}button:hover,a:hover,summary{color:#087765}header,.bar,.row,footer{display:flex;align-items:center;gap:18px}header,footer{justify-content:space-between;padding:20px 0;border-bottom:1px solid #cad6cf}header a{display:flex;align-items:center;gap:12px;font-weight:650}small,.meta,footer{font-size:13px;color:#55716b}.meta{font:13px monospace;letter-spacing:.06em;color:#087765}h1{font:normal clamp(38px,6vw,74px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:12px 0 18px}.hero{padding:46px 0 34px;position:relative}.hero svg{position:absolute;right:0;top:44px;width:34%}.layout{display:grid;grid-template-columns:230px 1fr;gap:5%}aside button{display:flex;justify-content:space-between;width:100%;border:0;text-align:left;font-size:14px;padding:10px}.on{background:#ddefe8;color:#075e50;font-weight:600}input{width:100%;background:white;padding:11px 16px;min-width:0}.bar{justify-content:space-between;margin:15px 0;flex-wrap:wrap}.row{border-top:1px solid #d5ded9;padding:17px 0}.row img{width:116px;background:white;border-radius:5px}.row strong{font-size:19px;display:block;font-weight:600;margin:4px 0}.row span{display:block;color:#52635e;font:16px/1.4 Georgia,serif}article{max-width:790px;margin:30px auto;overflow-wrap:anywhere}article h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.02em;line-height:1.2}article img{width:100%;background:white}article p,li{font:18px/1.7 Georgia,serif}h2{margin:36px 0 10px;border-top:1px solid #cad6cf;padding-top:22px}table{display:block;overflow:auto;border-collapse:collapse}td,th{padding:8px;border:1px solid #ccd8d3;min-width:90px}summary{cursor:pointer}footer{border-top:1px solid #cad6cf;border-bottom:0;margin-top:34px}nav{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:#076753}
-@media(max-width:800px){.layout{display:block}aside{display:flex;overflow:auto;gap:6px;padding-bottom:16px}aside button{white-space:nowrap;gap:8px;width:auto}.hero svg{display:none}.hero{padding:28px 0}.row img{width:22%}.row{gap:12px}.row strong{font-size:17px}.row span{font-size:14px}header{gap:6px;font-size:13px}button{padding:6px 9px}}
-article{max-width:760px}article h3{font:600 21px/1.48 system-ui;margin:0 0 15px}h3 small{display:block;color:#127161;font:600 14px monospace;margin-bottom:10px}
-article section{margin:24px 0}article section.evidence+section.evidence,article section.validation+section.validation{margin-top:44px;padding-top:36px;border-top:1px solid #bdd0c6}
-article figure{margin:24px 0 30px;padding:12px 12px 0;background:white;border:1px solid #dde4df;border-radius:10px;overflow:hidden}
-figure img{display:block;cursor:zoom-in;max-height:82vh;object-fit:contain}figure img:focus{outline:2px solid teal}
-figcaption{margin:12px -12px 0;border-top:1px solid #e4e9e6;padding:15px 20px;background:#f3f6f3}
-figcaption p{font:italic 16px/1.6 Georgia,serif;margin:0;color:#354948}
-.limit{padding:12px 18px;background:#fcf4e9;border-left:3px solid #bd8543;font-size:17px}
-.methods{list-style:none;margin:20px 0;padding:0;border-bottom:1px solid #d5ded9}
-.methods li{border-top:1px solid #d5ded9;padding:12px 0 12px 100px;font:15px/1.65 system-ui;color:#354948}
-.methods li>strong:first-child{float:left;width:95px;margin-left:-100px;color:#116655}
-#body a,dialog a{color:#087765;text-decoration:underline;text-underline-offset:3px}
-.references li,.data li{font-size:16px;margin:8px 0}.data h3{font-size:18px}.data p{font-size:17px}
-dialog{width:min(1300px,96vw);height:94dvh;max-width:96vw;max-height:94dvh;border:0;border-radius:10px;padding:12px;color:inherit}
-dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0e201fc9}
-dialog .bar{margin:0 0 10px;gap:6px}#viewport{overflow:auto;flex:1;min-height:0}#viewport img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}#viewport.large img{width:190%;height:auto;cursor:zoom-out}#caption{max-height:22vh;overflow:auto;font:16px/1.5 Georgia;margin-top:10px}body:has(dialog[open]){overflow:hidden}
-@media(max-width:600px){.methods li{padding:10px 0}.methods li>strong:first-child{display:block;float:none;margin:0}article h3{font-size:18px}article figure{padding:4px 4px 0;margin:18px -5px}figcaption{margin:4px -4px 0;padding:12px}article p,li{font-size:17px}}
-body{max-width:1320px}header{padding:15px 0}.hero{padding:32px 0 26px}.hero h1{font-size:clamp(36px,5vw,58px)}.hero svg{top:29px;width:30%}.row:hover{background:#f0f5f1}.row img{border:1px solid #e4ebe6}.layout aside{position:sticky;top:22px;align-self:start}
-#progress{position:fixed;top:0;left:0;height:3px;background:#138370;z-index:5;width:0}
-article .bar:has(nav){position:sticky;top:0;background:#fafbf8fa;z-index:2;padding:8px 0;border-bottom:1px solid #d6dfd9}
-nav{width:100%;flex-wrap:nowrap;overflow:auto;gap:4px;scrollbar-width:thin}
-nav button{border:0;white-space:nowrap;padding:7px 10px;text-align:left}
-nav button.active{background:#ddefe8;color:#075e50;font-weight:600}
-article h2,article h3{scroll-margin-top:78px}
-article h2{font-size:23px;letter-spacing:-.02em}
-article .bar:first-child{font-size:14px;color:#097361}
-#toTop{position:fixed;right:16px;bottom:20px;background:white;border-radius:50%;height:42px;width:42px;box-shadow:0 2px 8px #16473914;z-index:3}
-@media(min-width:1150px){article{position:relative;margin-left:calc(50% - 270px);max-width:740px}article .bar:has(nav){position:fixed;left:max(3vw,calc(50vw - 570px));top:100px;width:208px;border:0;background:none;max-height:78vh;overflow:auto}nav{flex-direction:column;overflow:visible;border-left:1px solid #ccd8d3;padding-left:10px}nav button{white-space:normal;font-size:14px}nav button.sub{font:13px system-ui;padding-left:23px;color:#55716b}article h2,article h3{scroll-margin-top:24px}}
-@media(max-width:1149px){nav button.sub{display:none}}
-@media(max-width:800px){.layout aside{position:static}.hero{padding:22px 0}.hero h1{margin:8px 0 12px}article{margin-top:12px}}
-#lang{display:inline-flex;padding:3px;gap:2px;border:1px solid #cad6cf;border-radius:9px;background:#f2f6f3;max-width:100%}
-#lang button{border:0;white-space:nowrap;font-size:14px;line-height:1.6;padding:6px 14px;color:#38534c}
-#lang button:hover{background:#dfebe5}
-#lang button[aria-pressed=true]{background:#096955;color:white;font-weight:600}
-#lang button:focus-visible{outline:2px solid #d68553;outline-offset:2px}
-#notice{font-size:14px;color:#526860;line-height:1.7}
-#body p[lang=zh-CN],#body li[lang=zh-CN],#caption[lang=zh-CN]{font:17px/1.9 system-ui,sans-serif}
-#body figcaption p[lang=zh-CN],#caption[lang=zh-CN]{font-size:15px;line-height:1.75}
-#body li[lang=zh-CN]{margin-bottom:16px}
-#body h3[lang=zh-CN]{line-height:1.55}
-html[lang=zh-CN] h1{font-family:system-ui,sans-serif;font-weight:600;letter-spacing:0;line-height:1.35}
-@media(max-width:630px){
- header{align-items:flex-start;flex-direction:column;gap:12px}
- #lang{width:100%;box-sizing:border-box}
- #lang button{flex:1;padding:7px 2px;font-size:clamp(12px,3.6vw,14px)}
- #body p[lang=zh-CN],#body li[lang=zh-CN]{font-size:16px;line-height:1.85}
- #body figcaption p[lang=zh-CN]{font-size:15px}
-}
-</style></head><body>
-<div id="progress"></div><button id="toTop" hidden onclick="scrollTo(0,0)" aria-label="Top">↑</button><header><a href="#"><svg width="31" height="32" viewBox="0 0 31 32" id="mark"></svg>Genome Gazing</a><div id="lang" role="group" aria-label="Reading mode">
-<button data-mode="en" lang="en" aria-pressed="true">English</button>
-<button data-mode="zh" lang="zh-CN" aria-pressed="false">仅翻译标题</button>
-<button data-mode="full" lang="zh-CN" aria-pressed="false">全文翻译</button>
-</div></header><dialog><div class="bar"><a id="full" target="_blank"></a><button id="zoom"></button><button id="close"></button></div><div id="viewport"><img alt=""></div><div id="caption"></div></dialog><main></main><footer><span>Claude Conjectures · Anthropic · 2026-12-17</span><a href="https://conjectures.claude.com/genome-gazing">Original ↗</a></footer>
-<script src="data.js"></script><script>
-const $=s=>document.querySelector(s),main=$('main'),esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-const modeButtons=document.querySelectorAll('#lang button')
-let mode='en',section='',q='',pos=0
-try{
- const saved=localStorage.gg
- if(saved==='zh'||saved==='full')mode=saved
-}catch{}
-let cn=mode!=='en'
-let dictionary=null, loading=false, loadFailed=false
-const searchText=new Map(), chineseText=new Map()
-function loadChinese(){
- if(dictionary||loading)return
- loading=true
- loadFailed=false
- const script=document.createElement('script')
- script.src='translations.js?v=4'
- script.onload=script.onerror=()=>{
-  loading=false
-  if(typeof translations==='object'&&items.every(a=>translations?.[a.id]))dictionary=translations
-  loadFailed=!dictionary
-  if(mode==='full'){
-   if($('#rows'))list()
-   else render()
-  }
- }
- document.head.append(script)
-}
-const L=(a,b)=>cn?a:b,cat=k=>sections[k][+!cn],pic=a=>'fig/'+a.id+'.svg'
-function helix(n,h){return Array.from({length:n},(_,i)=>{let y=Math.sin(i*.29+.5)*(h/2-3);return '<path stroke="'+(i%7===0?'#d68553':'#14806d')+'" stroke-width="2.8" stroke-linecap="round" d="M'+(3+i*5)+' '+(h/2-y)+'v'+2*y+'"/>'}).join('')}
-$('#mark').innerHTML=helix(6,32)
-for(const button of modeButtons)button.onclick=()=>{
- const next=button.dataset.mode
- if(next===mode&&!loadFailed)return
- mode=next
- cn=mode!=='en'
- try{localStorage.gg=mode}catch{}
- if(mode==='full')loadChinese()
- const y=scrollY
- render()
- scrollTo(0,y)
-}
-function list(){
-const words=q.toLowerCase().split(/\s+/)
-const full=mode==='full'&&dictionary
-let rows=items.filter(a=>{
- if(section&&a.s!==section)return false
- if(!q)return true
- if(!searchText.has(a.id))searchText.set(a.id,[a.id,a.z,a.t,a.k,a.b].join(' ').toLowerCase())
- if(full&&!chineseText.has(a.id))chineseText.set(a.id,Object.values(dictionary[a.id]).join(' ').toLowerCase())
- return words.every(w=>searchText.get(a.id).includes(w)||(full&&chineseText.get(a.id).includes(w)))
-})
-$('#count').textContent=rows.length+L(' 条记录',' entries')
-if(mode==='full'&&!dictionary)$('#count').textContent+=loading?' · 正在加载中文译文…':' · 译文加载失败，请再次选择“全文翻译”重试。'
-$('#rows').innerHTML=rows.map(a=>`<a class="row" href="#${a.id}"><img loading="lazy" width="116" style="aspect-ratio:5/4;object-fit:contain" src="${pic(a)}" alt=""><div><small>#${a.id}　${cat(a.s)} ${a.f?L(' · 发现',' · Finding'):''}</small><strong>${cn?a.z:esc(a.t)}</strong>${cn?'<span lang="en">'+esc(a.t)+'</span>':''}</div></a>`).join('')||L('未找到匹配内容，请尝试其他关键词。','No matching entries.')
-}
-const headings={'Significance if true':'若成立，有何意义','Summary':'摘要','Supporting evidence':'支持证据','Potential follow-ups':'后续研究方向','References':'参考文献','Data':'数据','Outcome':'后续结果','Disclosure':'披露','Experimental evidence':'实验证据'}
-const dlg=$('dialog')
-function setupFigures(){
- document.querySelectorAll('figure img').forEach(img=>{
- img.tabIndex=0;img.setAttribute('role','button');img.title=L('点击放大','Enlarge')
- img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}}
- img.onclick=()=>{
- $('#viewport').className='';$('#viewport img').src=img.src;$('#viewport img').alt=img.alt
- const caption=img.closest('figure').querySelector('figcaption')
- $('#caption').textContent=caption?.textContent||img.alt
- $('#caption').lang=caption?.querySelector('p')?.lang||'en'
- $('#full').href=img.src;$('#full').textContent=L('打开原图 ↗','Original ↗')
- $('#close').textContent=L('关闭 ×','Close ×');$('#close').onclick=()=>dlg.close()
- $('#zoom').textContent=L('放大','Zoom in')
- $('#viewport img').onclick=$('#zoom').onclick=()=>{let big=$('#viewport').classList.toggle('large');$('#zoom').textContent=big?L('适应窗口','Fit'):L('放大','Zoom in')}
- dlg.showModal();$('#caption').scrollTop=0
- }
- })
-}
-
-function render(){
-if(dlg.open)dlg.close();
-requestAnimationFrame(progress)
-document.documentElement.lang=cn?'zh-CN':'en'
-$('#lang').setAttribute('aria-label',L('阅读模式','Reading mode'))
-for(const button of modeButtons)button.setAttribute('aria-pressed',String(mode===button.dataset.mode))
-$('#toTop').setAttribute('aria-label',L('回到顶部','Top'))
-let a=items.find(x=>x.id===location.hash.slice(1));document.title=a?(cn?a.z:a.t):'Genome Gazing'
-if(!a){
-main.innerHTML=`<div class="hero"><div class="meta">CLAUDE CONJECTURES　 /　 01</div><h1>${L('基因组凝望','Genome Gazing')}</h1>${L('8 个主题，266 条猜想与 4 项发现。猜想仍待验证。','8 themes, 266 conjectures and 4 findings. Conjectures await validation.')}<svg viewBox="0 0 360 112">${helix(71,112)}</svg></div><div class="layout"><aside></aside><section><input type="search" aria-label="${L('搜索','Search')}" placeholder="${mode==='full'?'搜索中英文全文或编号':L('搜索中文标题、英文全文或编号','Search titles, text or ID')}"><div class="bar"><small id="count"></small><button id="clear">${L('重置','Reset')}</button></div><div id="rows"></div></section></div>`
-for(let k of ['',...Object.keys(sections)]){let b=document.createElement('button');b.className=section===k?'on':'';b.innerHTML=(k?cat(k):L('全部主题','All themes'))+' <small>'+items.filter(a=>!k||k===a.s).length+'</small>';b.onclick=()=>{section=k;document.querySelectorAll('aside button').forEach(x=>x.className=x===b?'on':'');list()};$('aside').append(b)}
-$('input').value=q;$('input').oninput=e=>{q=e.target.value.trim();list()};$('#clear').onclick=()=>{q=section='';render()};list();return}
-main.innerHTML=`<article><div class="bar"><a href="#">← ${L('目录','Index')}</a><a href="https://conjectures.claude.com/genome-gazing/${a.id}">${L('原文','Source')} ↗</a></div><div class="meta">#${a.id} · v${a.v} · ${cat(a.s)} · ${a.f?L('发现','Finding'):L('猜想','Conjecture')}</div><h1>${cn?a.z:esc(a.t)}</h1>${cn?'<p lang="en">'+esc(a.t)+'</p>':''}${mode==='full'?'<div id="notice" role="status"></div>':''}<div class="bar"><nav></nav></div><div id="body" lang="en">${a.b}</div><a href="#">← ${L('返回目录','Index')}</a></article>`
-let sub=0;document.querySelectorAll('#body h2,.evidence h3').forEach(h=>{let t=h.tagName==='H3'?L('证据 ','Evidence ')+String(++sub).padStart(2,'0'):h.textContent;if(cn&&headings[t]){h.textContent=headings[t];h.lang='zh-CN'}let b=document.createElement('button');if(h.tagName==="H3")b.className="sub";b.textContent=h.tagName==="H3"?t:h.textContent;b.onclick=()=>h.scrollIntoView();$('nav').append(b)})
-if(mode==='full')applyChinese(a)
-setupFigures()
-}
-
-// Match the per-article segment IDs in the translation package. Keep data,
-// references, methods and figure labels in the original language.
-function applyChinese(article){
- const text=dictionary?.[article.id]
- const notice=$('#notice')
- if(!text){
-  notice.textContent=loading?'正在加载中文译文…':'译文未能加载，已显示英文原文。请再次选择“全文翻译”重试。'
-  return
- }
- const counts={}
- let missing=false
- for(const block of document.querySelectorAll('#body > section:not(.data):not(.references)')){
-  for(const node of block.querySelectorAll('p,h3,li')){
-   if(node.closest('.methods'))continue
-   let type=block.className
-   if(node.tagName==='H3')type='heading'
-   else if(node.parentElement.tagName==='FIGCAPTION')type='caption'
-   else if(node.classList.contains('limit'))type='limit'
-   else if(type==='questions')type=node.tagName==='LI'?'question':'premise'
-   counts[type]=(counts[type]||0)+1
-   const key=article.id+'.'+type+'.'+String(counts[type]).padStart(2,'0')
-   const value=text[key]
-   if(!value){missing=true;continue}
-   const number=type==='heading'?node.querySelector('small'):null
-   node.lang='zh-CN'
-   node.textContent=value
-   if(number)node.prepend(number)
-   if(type==='limit'){
-    const label=document.createElement('strong')
-    label.textContent='局限性：'
-    node.prepend(label)
-   }
-   if(type==='question'&&value.includes('？')){
-    const end=value.indexOf('？')+1
-    const question=document.createElement('strong')
-    question.textContent=value.slice(0,end)
-    node.textContent=value.slice(end)
-    node.prepend(question)
-   }
-  }
- }
- notice.textContent=missing?'部分译文缺失，对应段落显示英文原文。':'中文译文仅供参考。图内标注、表格、方法清单和参考资料保留原文。'
-}
-function progress(){
- const article=$('article');$('#toTop').hidden=scrollY<550
- $('#progress').style.width=article?100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%':'0'
- if(!article)return
- const targets=[...document.querySelectorAll('#body h2,.evidence h3')]
- let active=0;targets.forEach((h,i)=>{if(h.getBoundingClientRect().top<105&&(innerWidth>=1150||h.tagName==='H2'))active=i})
- document.querySelectorAll('nav button').forEach((b,i)=>{if(i===active&&!b.classList.contains('active')&&innerWidth<1150)$('nav').scrollLeft=b.offsetLeft-22;b.classList.toggle('active',i===active)})
-}
-addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress)
-if(mode==='full')loadChinese()
-history.scrollRestoration='manual';window.addEventListener('hashchange',()=>{if(location.hash)pos=scrollY;render();scrollTo(0,location.hash?0:pos)});render()
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<meta name="description" content="Explore Genome Gazing, a bilingual reader for 266 conjectures and 4 findings across 8 themes from Claude Conjectures.">
+<title>Genome Gazing</title>
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<div id="progress"></div>
+<header>
+ <div class="wrap mast">
+  <a href="#" class="brand" lang="en"><img src="mark.svg" width="35" height="39" alt="">Genome Gazing</a>
+  <div class="library">
+   <a href="#" id="indexLink">Index</a>
+   <a href="#saved" id="savedLink"></a>
+  </div>
+  <div id="lang" role="group" aria-label="Reading mode">
+   <button data-mode="en" lang="en" aria-pressed="true">English</button>
+   <button data-mode="zh" lang="zh-CN" aria-pressed="false">仅翻译标题</button>
+   <button data-mode="full" lang="zh-CN" aria-pressed="false">全文翻译</button>
+  </div>
+ </div>
+</header>
+<main class="wrap"></main>
+<noscript>Please enable JavaScript to use the offline reader. 请启用 JavaScript 阅读。</noscript>
+<footer class="wrap">
+ <span id="attribution"></span>
+ <a href="https://github.com/cheneyyu/Genome-Gazing/releases/tag/v5" id="offline">Offline edition</a>
+ <a href="https://conjectures.claude.com/genome-gazing" id="original">Original ↗</a>
+</footer>
+<button id="toTop" hidden aria-label="Back to top">↑</button>
+<div id="toast" role="status" hidden></div>
+<dialog id="viewer" aria-labelledby="full">
+ <div class="dialogbar"><a id="full" target="_blank" rel="noopener"></a><button id="zoom"></button><button id="close"></button></div>
+ <div id="viewport"><img alt=""></div><div id="caption"></div>
+</dialog>
+<dialog id="refDialog" aria-labelledby="refTitle" lang="en">
+ <div class="dialogbar"><strong id="refTitle"></strong><button id="refClose"></button></div>
+ <div id="refText"></div>
+</dialog>
+<script src="catalog.js?v=5"></script>
+<script src="search.js?v=5"></script>
+<script src="reader.js?v=5"></script>
+</body></html>

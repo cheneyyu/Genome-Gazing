@@ -1,23 +1,28 @@
 # Genome Gazing · 基因组凝望
 
-[在线阅读](https://cheneyyu.github.io/Genome-Gazing/) · [下载 v4 离线版](https://github.com/cheneyyu/Genome-Gazing/releases/download/v4/Genome-Gazing-v4.zip) · [原站](https://conjectures.claude.com/genome-gazing)
+[在线阅读](https://cheneyyu.github.io/Genome-Gazing/) · [下载 v5 离线版](https://github.com/cheneyyu/Genome-Gazing/releases/download/v5/Genome-Gazing-v5.zip) · [原站](https://conjectures.claude.com/genome-gazing)
 
 非官方静态阅读版。原文与插图来自 Anthropic 发布的 Claude Conjectures，保留原始编号与版本。全站覆盖 8 个主题、266 条猜想和 4 项发现。猜想仍待验证，中文短标题与译文仅供阅读参考，具体表述以英文原文为准。
 
-## 选择阅读模式
+## v5 阅读指南
 
-在首页或文章页顶部切换模式。首次访问默认显示英文，浏览器允许本地存储时会记住选择。
+- **查找文章**　按 `/` 聚焦搜索框。输入 `4`、`#4` 或 `id:4` 精确查找 [第 4 篇](https://cheneyyu.github.io/Genome-Gazing/#4)。用空格分隔多个关键词时，每个词都要匹配。可叠加主题和猜想、发现筛选。
+- **定位原文**　搜索结果显示匹配的正文摘录。打开文章后，用底部箭头在当前显示的命中处之间切换，按 Esc 关闭高亮。上一篇和下一篇沿用筛选结果的顺序。
+- **核对译文**　在全文翻译模式选择“中英对照”，逐段对照英文原文。点击正文的文献编号可直接查看文献，点击图像可放大。手机端可从顶部章节菜单跳到每条证据。
+- **收藏**　点击书签图标后，从“收藏”进入个人目录。收藏和阅读模式保存在当前浏览器的本地存储中，不会上传或跨设备同步。禁用本地存储时，刷新后设置会丢失。
 
-| 模式 | 目录和文章标题 | 正文 |
+| 阅读模式 | 目录和文章标题 | 正文 |
 | --- | --- | --- |
-| English | 英文原标题 | 英文原文 |
+| English（默认） | 英文原标题 | 英文原文 |
 | 仅翻译标题 | 中文短标题与英文原标题 | 英文原文，中文章节导航 |
-| 全文翻译 | 中文短标题与英文原标题 | 中文正文、证据标题、局限性、图注和后续问题等，可搜索中英文正文 |
+| 全文翻译 | 中文短标题与英文原标题 | 中文正文、证据标题、局限性、图注及后续问题等，支持中英文检索 |
 
-v4 随附 270 篇文章的 5,655 个中文片段。首次选择全文翻译时，网站从同目录加载 `translations.js`，无需浏览器翻译模型或第三方翻译服务。图内标注、表格、结构化方法清单、参考文献及数据条目保留原文。点击图片可放大查看。
+沿用 v4 的 270 篇文章、5,655 个中文片段和原始插图。图内标注、表格、结构化方法清单、参考文献及数据条目保留原文。v5 指阅读器版本，文章内的版本号对应原站条目。
 
 ## 离线阅读与部署
 
-下载 `Genome-Gazing-v4.zip`，完整解压后打开 `index.html`。请保持 `data.js`、`translations.js`、`fig/` 和 `media/` 的相对位置。外部链接需要网络，离线包不含原站账户、反馈、附件下载和历史版本。
+下载 `Genome-Gazing-v5.zip`，完整解压后打开 `index.html`。保留同目录下的脚本、样式和图片文件夹。无需翻译模型或第三方服务。外部链接需要网络，离线包不含原站账户、反馈、附件下载和历史版本。
 
-在 GitHub Pages 中选择从 `main` 分支的根目录发布，保留 `.nojekyll` 即可，无需构建。使用 [#4](https://cheneyyu.github.io/Genome-Gazing/#4) 这样的链接可以直接打开文章。
+在 GitHub Pages 中选择从 `main` 分支的根目录发布，保留 `.nojekyll` 即可。首页先读取 `catalog.js` 中的目录，打开文章或检索正文时加载 `data.js`。中文全文模式按需载入 `translations.js`。更新原文后运行 `python3 tools/build_catalog.py` 重建目录，并核对译文与正文段落的对应关系。
+
+安装 Python Playwright 和 Chromium 后可运行 `python3 tools/check_reader.py`，离线检查桌面与手机视口下的主要阅读功能。传入站点网址可检查在线版本。
